@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pangolinfo — Amazon Scraper API, Amazon Data MCP and AI SERP data</title>
+<meta name="description" content="Pangolinfo provides real-time Amazon product, search, review and best-seller data as structured JSON, plus a hosted Amazon Data MCP server for AI agents.">
+<link rel="canonical" href="https://pangolin-spg.github.io/">
+<link rel="icon" href="logo.webp">
+<style>
+:root{--ink:#14213d;--muted:#4b5563;--accent:#e07a1f;--line:#e5e7eb;--bg:#fbfaf7}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+header,main,footer{max-width:880px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;gap:14px;padding-top:36px}
+header img{width:56px;height:56px;border-radius:12px}
+h1{font-size:1.9rem;margin:0}
+.tag{color:var(--muted);margin:2px 0 0}
+h2{margin-top:2.2em;font-size:1.35rem;border-bottom:1px solid var(--line);padding-bottom:.3em}
+a{color:#1d4ed8}
+.cta{display:inline-block;margin:6px 10px 6px 0;padding:9px 16px;border-radius:8px;background:var(--ink);color:#fff;text-decoration:none}
+.cta.alt{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow:auto;font-size:.9rem}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+img.hero{max-width:100%;border:1px solid var(--line);border-radius:10px;margin-top:18px}
+footer{color:var(--muted);font-size:.9rem;padding:30px 20px 50px}
+</style>
+</head>
+<body>
+<header>
+<img src="logo.webp" alt="Pangolinfo logo">
+<div>
+<h1>Pangolinfo</h1>
+<p class="tag">Real-time Amazon product, search, review and best-seller data in structured JSON across 20+ marketplaces.</p>
+</div>
+</header>
+<main>
+<p><a class="cta" href="https://www.pangolinfo.com/amazon-scraper-api/?utm_source=githubpages&amp;utm_medium=directory&amp;utm_campaign=listing">Amazon Scraper API</a><a class="cta alt" href="https://www.pangolinfo.com/amazon-data-mcp/?utm_source=githubpages&amp;utm_medium=directory&amp;utm_campaign=listing">Amazon Data MCP</a><a class="cta alt" href="https://www.pangolinfo.com/?utm_source=githubpages&amp;utm_medium=directory&amp;utm_campaign=listing">pangolinfo.com</a></p>
+<img class="hero" src="hero.webp" alt="Pangolinfo Amazon Scraper API">
+
+<h2>What Pangolinfo does</h2>
+<p>Pangolinfo is a Singapore-based Amazon data and AI-search data platform run by PANGOLIN INFO TECH PTE. LTD. (founded 2022). It serves sellers, SaaS companies, data teams, developers and AI-agent builders. The same engine powers the REST APIs, the hosted MCP servers and the agent skills, so the same data, credits and pricing apply wherever you call it.</p>
+
+<h2>Amazon Scraper API</h2>
+<p>The <a href="https://www.pangolinfo.com/amazon-scraper-api/?utm_source=githubpages&amp;utm_medium=directory&amp;utm_campaign=listing">Amazon Scraper API</a> returns parsed product detail, keyword search, best sellers, new releases, seller storefronts and category data as structured JSON across 20+ marketplaces. It supports ZIP/postal-code targeting, asynchronous webhooks and raw-HTML delivery. Sponsored-ad slots are captured at a 90%+ rate, overall success is around 99%, and you are billed only for successful requests. New accounts get 60 free credits per month, with no card required.</p>
+<ul>
+<li><a href="https://docs.pangolinfo.com/en-api-reference/amazonApi/amazonScrapeAPI">API reference</a></li>
+<li><a href="https://www.pangolinfo.com/pricing/?utm_source=githubpages&amp;utm_medium=directory&amp;utm_campaign=listing">Pricing</a></li>
+</ul>
+
+<h2>Amazon Data MCP for AI agents</h2>
+<p><a href="https://www.pangolinfo.com/amazon-data-mcp/?utm_source=githubpages&amp;utm_medium=directory&amp;utm_campaign=listing">Amazon Data MCP</a> gives Claude, Cursor and any MCP client Amazon data tools over a hosted Streamable HTTP endpoint (<code>https://mcp.pangolinfo.com/mcp</code>, Bearer API key). Python developers can call the same tools from code with the open-source client <a href="https://github.com/Pangolin-spg/pangolinfo-mcp">pangolinfo-mcp</a>:</p>
+<pre><code>pip install pangolinfo-mcp</code></pre>
+<pre><code>from pangolinfo_mcp import PangolinfoMCPClient
+
+client = PangolinfoMCPClient(api_key="your_permanent_api_key")
+product = client.get_amazon_product("B0DYTF8L2W")
+print(product["title"])
+client.close()</code></pre>
+
+<h2>Other products</h2>
+<table>
+<tr><th>Product</th><th>What it returns</th></tr>
+<tr><td><a href="https://www.pangolinfo.com/amazon-niche-data-api/?utm_source=githubpages&amp;utm_medium=directory&amp;utm_campaign=listing">Amazon Niche Data API</a></td><td>Complete Browse Node trees plus 50+ market metrics per niche and category, such as GMS, search volume, growth and competition.</td></tr>
+<tr><td><a href="https://www.pangolinfo.com/amazon-alexa-api/?utm_source=githubpages&amp;utm_medium=directory&amp;utm_campaign=listing">Amazon Alexa API</a></td><td>The ASINs recommended by Alexa for Shopping (Amazon's AI shopping assistant, formerly Rufus), its follow-up questions and contextual replies.</td></tr>
+<tr><td>Amazon Review API</td><td>Review text, star ratings, verified-purchase flags and helpful votes for voice-of-customer work.</td></tr>
+<tr><td>AI SERP API</td><td>Google SERPs, AI Overviews and AI Mode answers with cited sources, for SEO and GEO monitoring.</td></tr>
+</table>
+
+<h2>Links</h2>
+<ul>
+<li>Website: <a href="https://www.pangolinfo.com/?utm_source=githubpages&amp;utm_medium=directory&amp;utm_campaign=listing">https://www.pangolinfo.com</a></li>
+<li>GitHub: <a href="https://github.com/Pangolin-spg">github.com/Pangolin-spg</a></li>
+<li>Contact: csm@pangolinfo.com</li>
+</ul>
+</main>
+<footer>© PANGOLIN INFO TECH PTE. LTD.</footer>
+</body>
+</html>
