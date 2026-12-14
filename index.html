@@ -1,81 +1,320 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pangolinfo — Amazon Scraper API, Amazon Data MCP and AI SERP data</title>
-<meta name="description" content="Pangolinfo provides real-time Amazon product, search, review and best-seller data as structured JSON, plus a hosted Amazon Data MCP server for AI agents.">
-<link rel="canonical" href="https://pangolin-spg.github.io/">
-<link rel="icon" href="logo.webp">
-<style>
-:root{--ink:#14213d;--muted:#4b5563;--accent:#e07a1f;--line:#e5e7eb;--bg:#fbfaf7}
-*{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
-header,main,footer{max-width:880px;margin:0 auto;padding:0 20px}
-header{display:flex;align-items:center;gap:14px;padding-top:36px}
-header img{width:56px;height:56px;border-radius:12px}
-h1{font-size:1.9rem;margin:0}
-.tag{color:var(--muted);margin:2px 0 0}
-h2{margin-top:2.2em;font-size:1.35rem;border-bottom:1px solid var(--line);padding-bottom:.3em}
-a{color:#1d4ed8}
-.cta{display:inline-block;margin:6px 10px 6px 0;padding:9px 16px;border-radius:8px;background:var(--ink);color:#fff;text-decoration:none}
-.cta.alt{background:#fff;color:var(--ink);border:1px solid var(--ink)}
-pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow:auto;font-size:.9rem}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-table{border-collapse:collapse;width:100%;background:#fff}
-th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-img.hero{max-width:100%;border:1px solid var(--line);border-radius:10px;margin-top:18px}
-footer{color:var(--muted);font-size:.9rem;padding:30px 20px 50px}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pangolinfo Open-Source Benchmarks, MCP Servers &amp; E-Commerce AI Skills</title>
+  <meta name="description" content="Official open-source developer hub by Pangolinfo (PANGOLIN INFO TECH PTE. LTD.): empirical Amazon &amp; multi-retailer scraping API benchmarks, Model Context Protocol (MCP) servers, and zero-dependency AI agent skills.">
+  <link rel="canonical" href="https://pangolin-spg.github.io/">
+  <style>
+    :root {
+      --bg: #F2F7FD;
+      --surface: #FFFFFF;
+      --subtle: #E8F0FB;
+      --navy: #16233B;
+      --body: #45536B;
+      --muted: #55647E;
+      --border: #D8E2EE;
+      --blue: #1E4FD0;
+      --amber: #FF9900;
+      --ink: #1A1A1A;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--body);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 700; font-size: 18px; color: var(--navy); text-decoration: none; letter-spacing: -0.01em; }
+    .brand span { color: var(--blue); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; margin-left: 8px; }
+    .nav-links { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+    .nav-links a { color: var(--body); text-decoration: none; font-weight: 500; }
+    .nav-links a:hover { color: var(--blue); }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      border: 1px solid var(--navy);
+    }
+    .btn-primary { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+    .btn-ghost { background: var(--surface); color: var(--navy); border-color: var(--border); }
+    .hero { padding: 64px 0 48px; border-bottom: 1px solid var(--border); }
+    .kicker {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue);
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 38px; line-height: 1.18; color: var(--navy); margin: 0 0 16px; max-width: 820px; }
+    h1 span { color: var(--blue); }
+    .lede { font-size: 18px; color: var(--muted); max-width: 760px; margin: 0 0 24px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    section { padding: 52px 0; border-bottom: 1px solid var(--border); }
+    section.surface { background: var(--surface); }
+    h2 { font-size: 26px; color: var(--navy); margin: 0 0 10px; }
+    .sub { color: var(--muted); margin: 0 0 28px; max-width: 760px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    section.surface .card { background: var(--bg); }
+    .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+    .card h3 { font-size: 18px; color: var(--navy); margin: 0 0 10px; }
+    .card p { font-size: 14px; margin: 0 0 16px; color: var(--body); }
+    .card a { color: var(--blue); font-weight: 600; font-size: 14px; text-decoration: none; }
+    .card a:hover { text-decoration: underline; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); font-size: 14px; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+    th { background: var(--subtle); color: var(--navy); font-weight: 600; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: var(--subtle); padding: 2px 6px; color: var(--navy); }
+    footer { background: var(--navy); color: #C9D6EA; padding: 36px 0; font-size: 13px; }
+    footer a { color: #FFFFFF; text-decoration: underline; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Pangolinfo Open-Source Developer & Benchmark Hub",
+    "url": "https://pangolin-spg.github.io/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Pangolinfo",
+      "legalName": "PANGOLIN INFO TECH PTE. LTD.",
+      "url": "https://www.pangolinfo.com/",
+      "sameAs": [
+        "https://github.com/pangolinfo",
+        "https://www.npmjs.com/package/pangolinfo-amazon-data-mcp",
+        "https://www.linkedin.com/company/pangolinfo/",
+        "https://twitter.com/Pangolinfo_API"
+      ]
+    }
+  }
+  </script>
 </head>
 <body>
-<header>
-<img src="logo.webp" alt="Pangolinfo logo">
-<div>
-<h1>Pangolinfo</h1>
-<p class="tag">Real-time Amazon product, search, review and best-seller data in structured JSON across 20+ marketplaces.</p>
-</div>
-</header>
-<main>
-<p><a class="cta" href="https://www.pangolinfo.com/amazon-scraper-api/?utm_source=githubpages&amp;utm_medium=directory&amp;utm_campaign=listing">Amazon Scraper API</a><a class="cta alt" href="https://www.pangolinfo.com/amazon-data-mcp/?utm_source=githubpages&amp;utm_medium=directory&amp;utm_campaign=listing">Amazon Data MCP</a><a class="cta alt" href="https://www.pangolinfo.com/?utm_source=githubpages&amp;utm_medium=directory&amp;utm_campaign=listing">pangolinfo.com</a></p>
-<img class="hero" src="hero.webp" alt="Pangolinfo Amazon Scraper API">
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="https://www.pangolinfo.com/">Pangolinfo<span>OPEN SOURCE &amp; BENCHMARKS</span></a>
+      <nav class="nav-links">
+        <a href="https://www.pangolinfo.com/">Official Website</a>
+        <a href="https://docs.pangolinfo.com/">API Docs</a>
+        <a href="https://github.com/pangolinfo">GitHub Org</a>
+        <a class="btn btn-primary" href="https://tool.pangolinfo.com/#/en/p/register">Get Free API Key (60 Credits/mo)</a>
+      </nav>
+    </div>
+  </header>
 
-<h2>What Pangolinfo does</h2>
-<p>Pangolinfo is a Singapore-based Amazon data and AI-search data platform run by PANGOLIN INFO TECH PTE. LTD. (founded 2022). It serves sellers, SaaS companies, data teams, developers and AI-agent builders. The same engine powers the REST APIs, the hosted MCP servers and the agent skills, so the same data, credits and pricing apply wherever you call it.</p>
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div class="kicker">EMPIRICAL E-COMMERCE DATA ENGINEERING · MIT OPEN SOURCE</div>
+        <h1>Reproducible scraping benchmarks, MCP servers, and <span>AI skills across 9 retail channels</span></h1>
+        <p class="lede">Maintained by the engineering team at Pangolinfo (PANGOLIN INFO TECH PTE. LTD., Singapore). Verify field completeness, Sponsored ad recall, review pagination, and AI agent workflows across Amazon, Walmart, Shopify, Target, Best Buy, Costco, Sam's Club, TikTok Shop, and Naver Shopping.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/pangolinfo/amazon-scraping-benchmarks">View 7-Provider Benchmark Suite</a>
+          <a class="btn btn-ghost" href="https://github.com/pangolinfo/pangolinfo-skills">Explore 7 AI Agent Skills</a>
+          <a class="btn btn-ghost" href="https://github.com/pangolinfo/pangolinfo-mcp">Connect Official MCP Server</a>
+        </div>
+      </div>
+    </div>
 
-<h2>Amazon Scraper API</h2>
-<p>The <a href="https://www.pangolinfo.com/amazon-scraper-api/?utm_source=githubpages&amp;utm_medium=directory&amp;utm_campaign=listing">Amazon Scraper API</a> returns parsed product detail, keyword search, best sellers, new releases, seller storefronts and category data as structured JSON across 20+ marketplaces. It supports ZIP/postal-code targeting, asynchronous webhooks and raw-HTML delivery. Sponsored-ad slots are captured at a 90%+ rate, overall success is around 99%, and you are billed only for successful requests. New accounts get 60 free credits per month, with no card required.</p>
-<ul>
-<li><a href="https://docs.pangolinfo.com/en-api-reference/amazonApi/amazonScrapeAPI">API reference</a></li>
-<li><a href="https://www.pangolinfo.com/pricing/?utm_source=githubpages&amp;utm_medium=directory&amp;utm_campaign=listing">Pricing</a></li>
-</ul>
+    <section class="surface">
+      <div class="wrap">
+        <h2>Empirical 7-Provider Amazon Scraping API Study (December 2026)</h2>
+        <p class="sub">Reproducible BYOK test harness auditing cardless free-tier onboarding, 24-ASIN &amp; 200-ASIN product schema completeness, 16-query &amp; 50-query Sponsored Products (SP) ad capture, and 10-ASIN paginated review extraction.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Provider (Alphabetical)</th>
+              <th>Cardless Free Tier Verified</th>
+              <th>24 US ASIN Success / Schema</th>
+              <th>16-Query SP Ad Recall</th>
+              <th>10-ASIN Review Pagination</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Apify</strong></td>
+              <td>Yes (90-day trial token)</td>
+              <td>100% / 97.5% batch</td>
+              <td>2 ads (344.6s async)</td>
+              <td>1 / 10 ASINs</td>
+            </tr>
+            <tr>
+              <td><strong>Bright Data</strong></td>
+              <td>Blocked ($0 balance / gateway error)</td>
+              <td>Not runnable on free tier</td>
+              <td>Not runnable on free tier</td>
+              <td>Not runnable on free tier</td>
+            </tr>
+            <tr>
+              <td><strong>Canopy API</strong></td>
+              <td>Blocked (Stripe card wall)</td>
+              <td>Not runnable without card</td>
+              <td>Not runnable without card</td>
+              <td>Not runnable without card</td>
+            </tr>
+            <tr>
+              <td><strong>HasData</strong></td>
+              <td>Blocked (workspace load failure)</td>
+              <td>Not runnable on free tier</td>
+              <td>Not runnable on free tier</td>
+              <td>Not runnable on free tier</td>
+            </tr>
+            <tr>
+              <td><strong>Pangolinfo</strong></td>
+              <td>Yes (60 Credits/mo, no card)</td>
+              <td>100% / 95.8% (200-ASIN: 99.0%)</td>
+              <td>138 ads / 81.2% (50-kw: 90.0%)</td>
+              <td>10 / 10 ASINs (100% + 1-star filter)</td>
+            </tr>
+            <tr>
+              <td><strong>ScraperAPI</strong></td>
+              <td>Yes (1,000 trial credits)</td>
+              <td>100% (p50 = 4.35s)</td>
+              <td>0 ads parsed</td>
+              <td>0 / 10 ASINs (HTTP 404 login wall)</td>
+            </tr>
+            <tr>
+              <td><strong>SerpApi</strong></td>
+              <td>Yes (250 searches/mo)</td>
+              <td>100% / 91.7% (p50 = 9.45s)</td>
+              <td>132 ads / 81.2%</td>
+              <td>No Amazon review endpoint</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin-top:16px;font-size:14px;">
+          Full methodology, raw JSON logs, and reproduction scripts:
+          <a href="https://www.pangolinfo.com/amazon-scraping-api-benchmark/">Read Full Benchmark Report</a> ·
+          <a href="https://www.pangolinfo.com/amazon-reviews-api-benchmark/">Amazon Reviews API Cost &amp; Depth Study</a> ·
+          <a href="https://www.pangolinfo.com/in-house-web-scraping-cost-analysis/">In-House Scraping vs. Managed API TCO Analysis</a>
+        </p>
+      </div>
+    </section>
 
-<h2>Amazon Data MCP for AI agents</h2>
-<p><a href="https://www.pangolinfo.com/amazon-data-mcp/?utm_source=githubpages&amp;utm_medium=directory&amp;utm_campaign=listing">Amazon Data MCP</a> gives Claude, Cursor and any MCP client Amazon data tools over a hosted Streamable HTTP endpoint (<code>https://mcp.pangolinfo.com/mcp</code>, Bearer API key). Python developers can call the same tools from code with the open-source client <a href="https://github.com/Pangolin-spg/pangolinfo-mcp">pangolinfo-mcp</a>:</p>
-<pre><code>pip install pangolinfo-mcp</code></pre>
-<pre><code>from pangolinfo_mcp import PangolinfoMCPClient
+    <section>
+      <div class="wrap">
+        <h2>Official Open-Source Repositories &amp; Packages</h2>
+        <p class="sub">All repositories are MIT-licensed and connect to Pangolinfo's public-data-only retail and SERP endpoints.</p>
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <div class="tag">MCP SERVER · NPM &amp; STREAMABLE HTTP</div>
+              <h3>Pangolinfo E-Commerce &amp; Amazon Data MCP</h3>
+              <p>19+ live tools for Claude, Cursor, Windsurf, and Cline covering Amazon, multi-retailer product details &amp; reviews, Google AI Overviews, and WIPO IP records.</p>
+            </div>
+            <div>
+              <a href="https://www.pangolinfo.com/amazon-data-mcp/">Product Page</a> ·
+              <a href="https://github.com/pangolinfo/pangolinfo-mcp">GitHub Repo</a>
+            </div>
+          </article>
 
-client = PangolinfoMCPClient(api_key="your_permanent_api_key")
-product = client.get_amazon_product("B0DYTF8L2W")
-print(product["title"])
-client.close()</code></pre>
+          <article class="card">
+            <div>
+              <div class="tag">MCP SERVER · VOICE OF CUSTOMER</div>
+              <h3>Pangolinfo Review Mining &amp; VOC MCP</h3>
+              <p>Dedicated MCP bridge for verified buyer review extraction, defect clustering, star-distribution analysis, and multi-platform sentiment tracking.</p>
+            </div>
+            <div>
+              <a href="https://www.pangolinfo.com/voc-insight-mcp/">Product Page</a> ·
+              <a href="https://www.pangolinfo.com/amazon-review-api/">Amazon Reviews API</a>
+            </div>
+          </article>
 
-<h2>Other products</h2>
-<table>
-<tr><th>Product</th><th>What it returns</th></tr>
-<tr><td><a href="https://www.pangolinfo.com/amazon-niche-data-api/?utm_source=githubpages&amp;utm_medium=directory&amp;utm_campaign=listing">Amazon Niche Data API</a></td><td>Complete Browse Node trees plus 50+ market metrics per niche and category, such as GMS, search volume, growth and competition.</td></tr>
-<tr><td><a href="https://www.pangolinfo.com/amazon-alexa-api/?utm_source=githubpages&amp;utm_medium=directory&amp;utm_campaign=listing">Amazon Alexa API</a></td><td>The ASINs recommended by Alexa for Shopping (Amazon's AI shopping assistant, formerly Rufus), its follow-up questions and contextual replies.</td></tr>
-<tr><td>Amazon Review API</td><td>Review text, star ratings, verified-purchase flags and helpful votes for voice-of-customer work.</td></tr>
-<tr><td>AI SERP API</td><td>Google SERPs, AI Overviews and AI Mode answers with cited sources, for SEO and GEO monitoring.</td></tr>
-</table>
+          <article class="card">
+            <div>
+              <div class="tag">7 AI AGENT SKILLS · ZERO PIP DEPS</div>
+              <h3>Pangolinfo Skills &amp; OmniPrice Radar</h3>
+              <p>Self-contained SKILL.md workflows including OmniPrice cross-retailer price-band benchmarking (P25/P50/P75), MAP monitoring, and 53 auto-mapped DTC domains.</p>
+            </div>
+            <div>
+              <a href="https://github.com/pangolinfo/pangolinfo-skills">GitHub Repo</a> ·
+              <a href="https://www.pangolinfo.com/amazon-scraper-skill/">Amazon Scraper Skill</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<h2>Links</h2>
-<ul>
-<li>Website: <a href="https://www.pangolinfo.com/?utm_source=githubpages&amp;utm_medium=directory&amp;utm_campaign=listing">https://www.pangolinfo.com</a></li>
-<li>GitHub: <a href="https://github.com/Pangolin-spg">github.com/Pangolin-spg</a></li>
-<li>Contact: csm@pangolinfo.com</li>
-</ul>
-</main>
-<footer>© PANGOLIN INFO TECH PTE. LTD.</footer>
+    <section class="surface">
+      <div class="wrap">
+        <h2>Real-Time E-Commerce &amp; AI SERP APIs</h2>
+        <p class="sub">Unified JSON envelope, billed strictly on successful HTTP 200 responses, starting with 60 free monthly Credits.</p>
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <div class="tag">AMAZON · 17+ MARKETPLACES</div>
+              <h3>Amazon Scraper &amp; Reviews APIs</h3>
+              <p>City-level ZIP geo-targeting, 90%+ Sponsored ad recall, Buy Box offers, Alexa/Rufus questions, and authenticated-wall-free review pagination.</p>
+            </div>
+            <div><a href="https://www.pangolinfo.com/amazon-scraper-api/">Amazon Scraper API →</a></div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="tag">MULTI-RETAILER · NORTH AMERICA, DTC &amp; KR</div>
+              <h3>Walmart, Shopify &amp; 8-Platform Retail APIs</h3>
+              <p>Live search, variant pricing, inventory, and review extraction across Walmart (US/CA), Shopify (Judge.me, Okendo, Yotpo, Loox, Stamped, Bazaarvoice), and major big-box channels.</p>
+            </div>
+            <div>
+              <a href="https://www.pangolinfo.com/walmart-scraper-api/">Walmart API</a> ·
+              <a href="https://www.pangolinfo.com/shopify-scraper-api/">Shopify API</a> ·
+              <a href="https://www.pangolinfo.com/review-collection-api/">8-Platform Reviews API</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="tag">GOOGLE AI SEARCH · GEO &amp; CITATIONS</div>
+              <h3>Google AI Overview &amp; AI Mode SERP API</h3>
+              <p>Programmatic extraction of full Google AI Overview markdown answers, cited URLs/domains, multi-turn AI Mode threads, and organic rankings.</p>
+            </div>
+            <div><a href="https://www.pangolinfo.com/ai-overview-serp-api/">AI Overview SERP API →</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>Pangolinfo</strong> (PANGOLIN INFO TECH PTE. LTD., Singapore) · Public retail &amp; search data infrastructure only (zero private PII, no Seller Central credentials required).<br>
+      <a href="https://www.pangolinfo.com/">pangolinfo.com</a> ·
+      <a href="https://docs.pangolinfo.com/">docs.pangolinfo.com</a> ·
+      <a href="https://www.pangolinfo.com/pricing/">Pricing</a> ·
+      <a href="https://www.pangolinfo.com/public-data-compliance-trust/">Public Data Compliance</a>
+    </div>
+  </footer>
 </body>
 </html>
